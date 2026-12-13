@@ -35,7 +35,7 @@
 
   .text-link { @apply underline underline-offset-4 decoration-1 hover:decoration-2; }
 
-  .field { @apply w-full h-14 px-5 rounded-xl border border-line bg-white text-[15px] text-ink placeholder:text-neutral-500 outline-none transition-colors; }
+  .field { @apply w-full h-12 md:h-14 px-5 rounded-xl border border-line bg-white text-[15px] text-ink placeholder:text-neutral-500 outline-none transition-colors; }
   .field:focus { @apply border-ink; }
   textarea.field { @apply h-auto py-4 leading-relaxed; }
   select.field { appearance: none; -webkit-appearance: none; cursor: pointer;

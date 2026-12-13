@@ -31,28 +31,29 @@
     </nav>
 
     <!-- 1. ATTENTION: her promise, her audience, her number (mirrors the Instagram bio) -->
-    <header id="top" class="pt-28 pb-20 md:pt-36 md:pb-28 px-6 bg-cream text-center">
-        <div class="max-w-4xl mx-auto">
-            <div data-animate><span class="pill mb-6">For coaches &amp; consultants</span></div>
+    <header id="top" class="pt-24 pb-20 md:pt-36 md:pb-28 px-6 bg-cream text-center">
+        <!-- on phones the intro line moves under the form so the button fits on the first screen -->
+        <div class="max-w-4xl mx-auto flex flex-col md:block">
+            <div data-animate><span class="pill mb-4 md:mb-6">For coaches &amp; consultants</span></div>
 
-            <h1 class="text-[2.15rem] leading-[1.06] md:text-6xl lg:text-[3.6rem] tracking-tight font-medium mb-6" data-animate style="--d:120ms">
+            <h1 class="text-[2.05rem] leading-[1.06] md:text-6xl lg:text-[3.6rem] tracking-tight font-medium mb-6" data-animate style="--d:120ms">
                 Grow your coaching business to <span class="mark">$25k months.</span>
                 <span class="block italic text-muted font-normal mt-2 text-[0.82em] leading-[1.1]">Without giving up the freedom you started for.</span>
             </h1>
 
-            <p class="text-base md:text-lg text-muted leading-relaxed max-w-2xl mx-auto mb-9" data-animate style="--d:240ms">
+            <p class="order-last md:order-none text-[15px] md:text-lg text-muted leading-relaxed max-w-2xl mx-auto mt-6 md:mt-0 md:mb-9" data-animate style="--d:240ms">
                 I'm Sofia Kakkava, coaching psychologist (MSc, MBA) and author of <em>The Freedom Office</em>.
-                I help coaches attract the right clients, sell high-ticket offers with confidence, and build a
-                business that feels free, aligned and their own.
+                <span class="hidden md:inline">I help coaches attract the right clients, sell high-ticket offers with confidence, and build a
+                business that feels free, aligned and their own.</span>
             </p>
 
             <div data-animate style="--d:360ms">
-                <div id="optin" class="card p-6 md:p-8 shadow-[0_24px_60px_-28px_rgba(20,20,20,0.35)] max-w-xl mx-auto scroll-mt-28">
-                    <div class="flex items-center justify-center gap-4 mb-6">
-                        <img src="assets/img/sofia-avatar.jpg" alt="Sofia Kakkava" width="52" height="52" class="w-[52px] h-[52px] rounded-full object-cover">
-                        <div class="text-left">
-                            <p class="eyebrow mb-1">Free training &middot; watch it now</p>
-                            <h2 class="text-xl md:text-2xl leading-tight">How coaches grow to $25k months</h2>
+                <div id="optin" class="card p-5 md:p-8 shadow-[0_24px_60px_-28px_rgba(20,20,20,0.35)] max-w-xl mx-auto scroll-mt-28">
+                    <div class="flex items-center justify-center gap-4 mb-4 sm:mb-6">
+                        <img src="assets/img/sofia-avatar.jpg" alt="Sofia Kakkava" width="52" height="52" class="hidden sm:block w-[52px] h-[52px] rounded-full object-cover">
+                        <div class="sm:text-left">
+                            <p class="eyebrow sm:mb-1">Free training&nbsp;&middot; watch it now</p>
+                            <h2 class="hidden sm:block text-xl md:text-2xl leading-tight">How coaches grow to $25k months</h2>
                         </div>
                     </div>
 
@@ -173,7 +174,7 @@
 
             <ul class="grid grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-5 text-[15px] mb-12" data-animate>
                 <li class="border-t border-line pt-4">MSc-qualified coaching psychologist &amp; MBA</li>
-                <li class="border-t border-line pt-4">Author of <a href="book.html" class="text-link"><em>The Freedom Office</em></a></li>
+                <li class="border-t border-line pt-4">Author of <em>The Freedom Office</em></li>
                 <li class="border-t border-line pt-4">Former martial arts world champion</li>
                 <li class="border-t border-line pt-4">Best Business Coach, Dubai 2025</li>
             </ul>
@@ -183,7 +184,7 @@
                 <figcaption class="text-sm text-muted"><strong class="text-ink">Eugenia Merkou</strong> &middot; Business Coach</figcaption>
             </figure>
             <p class="text-sm text-muted mt-6" data-animate>
-                Rated 4.7/5 by clients on <a href="https://www.trustpilot.com/review/sofiakakkava.com" target="_blank" rel="noopener" class="text-link text-ink">Trustpilot</a>
+                Rated 4.7/5 by clients on Trustpilot
             </p>
         </div>
     </section>
@@ -209,7 +210,6 @@
         <div class="max-w-6xl mx-auto flex flex-col gap-4 items-center text-center text-[11px] uppercase tracking-[0.18em] text-muted">
             <p>&copy; 2026 Sofia Kakkava Consulting</p>
             <nav class="flex flex-wrap justify-center gap-x-6 gap-y-2">
-                <a href="https://www.instagram.com/sofiakakkavacoach/" target="_blank" rel="noopener" class="hover:text-ink">Instagram</a>
                 <a href="legal.html#terms" class="hover:text-ink">Terms</a>
                 <a href="legal.html#privacy" class="hover:text-ink">Privacy</a>
                 <a href="legal.html#disclaimer" class="hover:text-ink">Earnings disclaimer</a>
