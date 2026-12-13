@@ -15,6 +15,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
+    <script>/* motion on unless the visitor prefers reduced motion; undone if site.js never loads */(function(d){if(!('IntersectionObserver'in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;d.classList.add('sk-motion');setTimeout(function(){if(!window.SK)d.classList.remove('sk-motion')},2500)})(document.documentElement)</script>
     <link rel="stylesheet" href="assets/css/site.css">
     <script src="assets/js/config.js" defer></script>
     <script src="assets/js/site.js" defer></script>
@@ -30,33 +31,32 @@
     </nav>
 
     <!-- 1. ATTENTION: her promise, her audience, her number (mirrors the Instagram bio) -->
-    <header id="top" class="pt-24 pb-16 md:pt-28 md:pb-24 px-6 bg-cream">
-        <div class="max-w-6xl mx-auto grid lg:grid-cols-[1.1fr_0.9fr] gap-12 lg:gap-16 items-center">
+    <header id="top" class="pt-28 pb-20 md:pt-36 md:pb-28 px-6 bg-cream text-center">
+        <div class="max-w-4xl mx-auto">
+            <div data-animate><span class="pill mb-6">For coaches &amp; consultants</span></div>
 
-            <div>
-                <span class="pill mb-5 md:mb-6">For coaches &amp; consultants</span>
+            <h1 class="text-[2.15rem] leading-[1.06] md:text-6xl lg:text-[3.6rem] tracking-tight font-medium mb-6" data-animate style="--d:120ms">
+                Grow your coaching business to <span class="mark">$25k months.</span>
+                <span class="block italic text-muted font-normal mt-2 text-[0.82em] leading-[1.1]">Without giving up the freedom you started for.</span>
+            </h1>
 
-                <h1 class="text-[2.15rem] leading-[1.06] md:text-6xl lg:text-[3.4rem] tracking-tight font-medium mb-5">
-                    Grow your coaching business to <span class="mark">$25k months.</span>
-                    <span class="block italic text-muted font-normal mt-2 text-[0.82em] leading-[1.1]">Without giving up the freedom you started for.</span>
-                </h1>
+            <p class="text-base md:text-lg text-muted leading-relaxed max-w-2xl mx-auto mb-9" data-animate style="--d:240ms">
+                I'm Sofia Kakkava, coaching psychologist (MSc, MBA) and author of <em>The Freedom Office</em>.
+                I help coaches attract the right clients, sell high-ticket offers with confidence, and build a
+                business that feels free, aligned and their own.
+            </p>
 
-                <p class="text-base md:text-lg text-muted leading-relaxed max-w-xl mb-7">
-                    I'm Sofia Kakkava, coaching psychologist (MSc, MBA) and author of <em>The Freedom Office</em>.
-                    I help coaches attract the right clients, sell high-ticket offers with confidence, and build a
-                    business that feels free, aligned and their own.
-                </p>
-
-                <div id="optin" class="card p-6 md:p-8 shadow-[0_24px_60px_-28px_rgba(20,20,20,0.35)] max-w-xl scroll-mt-28">
-                    <div class="flex items-center gap-4 mb-5">
+            <div data-animate style="--d:360ms">
+                <div id="optin" class="card p-6 md:p-8 shadow-[0_24px_60px_-28px_rgba(20,20,20,0.35)] max-w-xl mx-auto scroll-mt-28">
+                    <div class="flex items-center justify-center gap-4 mb-6">
                         <img src="assets/img/sofia-avatar.jpg" alt="Sofia Kakkava" width="52" height="52" class="w-[52px] h-[52px] rounded-full object-cover">
-                        <div>
+                        <div class="text-left">
                             <p class="eyebrow mb-1">Free training &middot; watch it now</p>
                             <h2 class="text-xl md:text-2xl leading-tight">How coaches grow to $25k months</h2>
                         </div>
                     </div>
 
-                    <form data-sk-form="optin" data-redirect="vsl.html" class="space-y-3" novalidate>
+                    <form data-sk-form="optin" data-redirect="vsl.html" class="space-y-3 text-left" novalidate>
                         <div class="grid sm:grid-cols-2 gap-3">
                             <label class="sr-only" for="first_name">First name</label>
                             <input id="first_name" name="first_name" type="text" autocomplete="given-name" placeholder="First name" class="field" required>
@@ -81,45 +81,51 @@
                     </form>
                 </div>
             </div>
-
-            <figure class="hidden lg:block relative">
-                <img src="assets/img/sofia-amsterdam-portrait.jpg" alt="Sofia Kakkava working from her laptop beside an Amsterdam canal" width="550" height="640" class="w-full rounded-[2rem] object-cover">
-                <figcaption class="absolute -bottom-6 -left-6 card px-6 py-5 shadow-lg max-w-[18rem]">
-                    <p class="font-serif text-lg leading-snug mb-1">Sofia Kakkava</p>
-                    <p class="text-xs text-muted leading-relaxed">Coaching psychologist (MSc, MBA) &middot; Author of <em>The Freedom Office</em> &middot; Best Business Coach, Dubai 2025</p>
-                </figcaption>
-            </figure>
         </div>
+
+        <figure class="max-w-5xl mx-auto mt-16 md:mt-24" data-animate="zoom">
+            <img src="assets/img/sofia-amsterdam.jpg" alt="Sofia Kakkava working from her laptop beside an Amsterdam canal" width="1210" height="750" loading="lazy" class="w-full aspect-[4/3] md:aspect-[16/9] rounded-[2rem] object-cover object-[center_35%]">
+            <figcaption class="mt-6">
+                <p class="font-serif text-xl mb-1">Sofia Kakkava</p>
+                <p class="text-sm text-muted">Coaching psychologist (MSc, MBA) &middot; Author of <em>The Freedom Office</em> &middot; Best Business Coach, Dubai 2025</p>
+            </figcaption>
+        </figure>
     </header>
 
     <!-- 2. RECOGNITION: the frustrations her audience actually has -->
-    <section class="py-20 md:py-28 px-6 bg-white">
+    <section class="py-20 md:py-28 px-6 bg-white text-center">
         <div class="max-w-6xl mx-auto">
-            <div class="text-center max-w-2xl mx-auto mb-14">
+            <div class="max-w-2xl mx-auto mb-14" data-animate>
                 <p class="eyebrow mb-5">Sound familiar?</p>
                 <h2 class="text-4xl md:text-5xl leading-tight mb-5">Why good coaches get stuck below $25k</h2>
                 <p class="text-lg text-muted">It's rarely talent. It's usually one of these three.</p>
             </div>
 
             <div class="grid md:grid-cols-3 gap-6">
-                <article class="card p-8 md:p-10">
-                    <p class="step-no mb-6">01</p>
-                    <h3 class="text-2xl mb-4">Content that gets likes, not clients</h3>
-                    <p class="text-muted leading-relaxed">You show up and people enjoy your content. But without a clear offer and an easy next step, attention never turns into conversations, and conversations never turn into clients.</p>
-                </article>
-                <article class="card p-8 md:p-10">
-                    <p class="step-no mb-6">02</p>
-                    <h3 class="text-2xl mb-4">Everything depends on your energy that week</h3>
-                    <p class="text-muted leading-relaxed">Every sale, session and follow-up runs through you. When you slow down, the income slows down. That isn't the freedom you started for.</p>
-                </article>
-                <article class="card p-8 md:p-10">
-                    <p class="step-no mb-6">03</p>
-                    <h3 class="text-2xl mb-4">The ceiling starts in your head</h3>
-                    <p class="text-muted leading-relaxed">Undercharging. Over-delivering. Avoiding the sales conversation. Most income plateaus are psychological before they are strategic. This is where my training as a coaching psychologist comes in.</p>
-                </article>
+                <div data-animate>
+                    <article class="card card-lift h-full p-8 md:p-10">
+                        <p class="step-no mb-6">01</p>
+                        <h3 class="text-2xl mb-4">Content that gets likes, not clients</h3>
+                        <p class="text-muted leading-relaxed">You show up and people enjoy your content. But without a clear offer and an easy next step, attention never turns into conversations, and conversations never turn into clients.</p>
+                    </article>
+                </div>
+                <div data-animate style="--d:120ms">
+                    <article class="card card-lift h-full p-8 md:p-10">
+                        <p class="step-no mb-6">02</p>
+                        <h3 class="text-2xl mb-4">Everything depends on your energy that week</h3>
+                        <p class="text-muted leading-relaxed">Every sale, session and follow-up runs through you. When you slow down, the income slows down. That isn't the freedom you started for.</p>
+                    </article>
+                </div>
+                <div data-animate style="--d:240ms">
+                    <article class="card card-lift h-full p-8 md:p-10">
+                        <p class="step-no mb-6">03</p>
+                        <h3 class="text-2xl mb-4">The ceiling starts in your head</h3>
+                        <p class="text-muted leading-relaxed">Undercharging. Over-delivering. Avoiding the sales conversation. Most income plateaus are psychological before they are strategic. This is where my training as a coaching psychologist comes in.</p>
+                    </article>
+                </div>
             </div>
 
-            <p class="text-center text-muted mt-12">
+            <p class="text-muted mt-12" data-animate>
                 If you recognised yourself in even one of these, this training was made for you.
                 <a href="#optin" class="text-link text-ink font-semibold whitespace-nowrap">Watch it free <span aria-hidden="true">&uarr;</span></a>
             </p>
@@ -127,73 +133,80 @@
     </section>
 
     <!-- 3. DESIRE: her philosophy of freedom, and what the training covers -->
-    <section class="py-20 md:py-28 px-6 bg-sand">
-        <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-12 lg:gap-20 items-center">
-            <img src="assets/img/sofia-colombia.jpg" alt="Sofia Kakkava above the lakes of Guatap&eacute;, Colombia" width="795" height="583" loading="lazy" class="w-full rounded-[2rem] object-cover">
-            <div>
+    <section class="py-20 md:py-28 px-6 bg-sand text-center">
+        <div class="max-w-5xl mx-auto">
+            <div class="max-w-3xl mx-auto" data-animate>
                 <p class="eyebrow mb-5">What freedom actually means</p>
                 <h2 class="text-4xl md:text-5xl leading-tight mb-6">Making lots of money without freedom <em class="text-muted">feels like a trap.</em></h2>
-                <p class="text-lg text-muted leading-relaxed mb-5">
+                <p class="text-lg text-muted leading-relaxed max-w-2xl mx-auto mb-12">
                     Freedom isn't only fewer hours. It's choosing where you live, who you work with and how your week
                     feels, with a business that pays you well enough to make those choices.
                 </p>
-                <p class="text-lg text-muted leading-relaxed mb-8">That's what I help coaches build. In the free training you'll see:</p>
-                <ul class="space-y-4 mb-10">
-                    <li class="flex gap-4"><span class="mt-2 w-2 h-2 rounded-full bg-sun shrink-0"></span><span>Why good coaches stall below $25k a month, and how to tell which reason is yours</span></li>
-                    <li class="flex gap-4"><span class="mt-2 w-2 h-2 rounded-full bg-sun shrink-0"></span><span>The three parts of my approach: clarity, structure and mindset</span></li>
-                    <li class="flex gap-4"><span class="mt-2 w-2 h-2 rounded-full bg-sun shrink-0"></span><span>What working together looks like, so you can decide if it's right for you</span></li>
-                </ul>
-                <a href="#optin" class="btn-primary">Watch the free training</a>
             </div>
+
+            <img src="assets/img/sofia-colombia.jpg" alt="Sofia Kakkava above the lakes of Guatap&eacute;, Colombia" width="795" height="583" loading="lazy" class="w-full max-w-3xl mx-auto rounded-[2rem] object-cover mb-14" data-animate="zoom">
+
+            <p class="text-lg text-muted leading-relaxed mb-8" data-animate>That's what I help coaches build. In the free training you'll see:</p>
+            <ul class="grid md:grid-cols-3 gap-5 mb-12">
+                <li data-animate><div class="card card-lift h-full p-7"><span class="block w-2 h-2 rounded-full bg-sun mx-auto mb-4"></span>Why good coaches stall below $25k a month, and how to tell which reason is yours</div></li>
+                <li data-animate style="--d:120ms"><div class="card card-lift h-full p-7"><span class="block w-2 h-2 rounded-full bg-sun mx-auto mb-4"></span>The three parts of my approach: clarity, structure and mindset</div></li>
+                <li data-animate style="--d:240ms"><div class="card card-lift h-full p-7"><span class="block w-2 h-2 rounded-full bg-sun mx-auto mb-4"></span>What working together looks like, so you can decide if it's right for you</div></li>
+            </ul>
+            <div data-animate><a href="#optin" class="btn-primary">Watch the free training</a></div>
         </div>
     </section>
 
     <!-- 4. AUTHORITY + TRUST: who she is, in specifics -->
-    <section class="py-20 md:py-28 px-6 bg-white">
-        <div class="max-w-6xl mx-auto grid md:grid-cols-[0.9fr_1.1fr] gap-12 lg:gap-20 items-center">
-            <div class="order-2 md:order-1">
+    <section class="py-20 md:py-28 px-6 bg-white text-center">
+        <div class="max-w-4xl mx-auto">
+            <img src="assets/img/sofia-stage.jpg" alt="Sofia Kakkava speaking on stage" width="477" height="725" loading="lazy" class="w-56 md:w-72 mx-auto rounded-[2rem] object-cover mb-12" data-animate="zoom">
+
+            <div data-animate>
                 <p class="eyebrow mb-5">Meet Sofia</p>
                 <h2 class="text-4xl md:text-5xl leading-tight mb-6">Psychology and strategy, <em class="text-muted">from someone who has lived it.</em></h2>
-                <p class="text-lg text-muted leading-relaxed mb-8">
+                <p class="text-lg text-muted leading-relaxed max-w-2xl mx-auto mb-10">
                     I left a corporate career that gave me the title and the salary, but not my time. I rebuilt my work
                     around freedom, wrote a book about how to do it, and now help coaches build businesses that are
                     profitable, structured and feel like theirs.
                 </p>
-                <ul class="grid sm:grid-cols-2 gap-x-8 gap-y-4 text-[15px] mb-10">
-                    <li class="border-t border-line pt-4">MSc-qualified coaching psychologist &amp; MBA</li>
-                    <li class="border-t border-line pt-4">Author of <a href="book.html" class="text-link"><em>The Freedom Office</em></a></li>
-                    <li class="border-t border-line pt-4">Former martial arts world champion</li>
-                    <li class="border-t border-line pt-4">Best Business Coach, Dubai 2025</li>
-                </ul>
-                <figure class="card p-7 bg-cream">
-                    <blockquote class="font-serif text-xl leading-snug mb-4">&ldquo;Sofia is an expert! My change working with her is huge. I went from doubting myself to becoming a confident person who knows my value.&rdquo;</blockquote>
-                    <figcaption class="text-sm text-muted"><strong class="text-ink">Eugenia Merkou</strong> &middot; Business Coach</figcaption>
-                </figure>
-                <p class="text-sm text-muted mt-5">
-                    Rated 4.7/5 by clients on <a href="https://www.trustpilot.com/review/sofiakakkava.com" target="_blank" rel="noopener" class="text-link text-ink">Trustpilot</a>
-                </p>
             </div>
-            <img src="assets/img/sofia-stage.jpg" alt="Sofia Kakkava speaking on stage" width="477" height="725" loading="lazy" class="order-1 md:order-2 w-full max-w-md mx-auto rounded-[2rem] object-cover">
+
+            <ul class="grid grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-5 text-[15px] mb-12" data-animate>
+                <li class="border-t border-line pt-4">MSc-qualified coaching psychologist &amp; MBA</li>
+                <li class="border-t border-line pt-4">Author of <a href="book.html" class="text-link"><em>The Freedom Office</em></a></li>
+                <li class="border-t border-line pt-4">Former martial arts world champion</li>
+                <li class="border-t border-line pt-4">Best Business Coach, Dubai 2025</li>
+            </ul>
+
+            <figure class="card p-8 md:p-10 bg-cream max-w-2xl mx-auto" data-animate>
+                <blockquote class="font-serif text-xl md:text-2xl leading-snug mb-4">&ldquo;Sofia is an expert! My change working with her is huge. I went from doubting myself to becoming a confident person who knows my value.&rdquo;</blockquote>
+                <figcaption class="text-sm text-muted"><strong class="text-ink">Eugenia Merkou</strong> &middot; Business Coach</figcaption>
+            </figure>
+            <p class="text-sm text-muted mt-6" data-animate>
+                Rated 4.7/5 by clients on <a href="https://www.trustpilot.com/review/sofiakakkava.com" target="_blank" rel="noopener" class="text-link text-ink">Trustpilot</a>
+            </p>
         </div>
     </section>
 
     <!-- 5. ACTION: close on her book's own line -->
     <section class="py-20 md:py-28 px-6 bg-cream border-t border-line">
         <div class="max-w-3xl mx-auto text-center">
-            <h2 class="text-4xl md:text-6xl leading-tight mb-8">Freedom isn't something you find. <span class="block italic text-muted">It's something you build.</span></h2>
-            <p class="text-lg md:text-xl text-muted leading-relaxed mb-10">
+            <h2 class="text-4xl md:text-6xl leading-tight mb-8" data-animate>Freedom isn't something you find. <span class="block italic text-muted">It's something you build.</span></h2>
+            <p class="text-lg md:text-xl text-muted leading-relaxed mb-10" data-animate style="--d:120ms">
                 In this free training I show you how I help coaches build it: one clear offer, one simple system,
                 one aligned decision at a time.
             </p>
-            <a href="#optin" class="btn-primary px-14">Watch the free training</a>
-            <p class="text-sm text-muted mt-8">
-                Prefer to talk first? <a href="https://ig.me/m/sofiakakkavacoach" target="_blank" rel="noopener" class="text-link text-ink font-semibold">DM me &ldquo;GROW&rdquo; on Instagram</a>
-            </p>
+            <div data-animate style="--d:240ms">
+                <a href="#optin" class="btn-primary px-14">Watch the free training</a>
+                <p class="text-sm text-muted mt-8">
+                    Prefer to talk first? <a href="https://ig.me/m/sofiakakkavacoach" target="_blank" rel="noopener" class="text-link text-ink font-semibold">DM me &ldquo;GROW&rdquo; on Instagram</a>
+                </p>
+            </div>
         </div>
     </section>
 
     <footer class="bg-white py-10 px-6 border-t border-line">
-        <div class="max-w-6xl mx-auto flex flex-col md:flex-row gap-4 justify-between items-center text-[11px] uppercase tracking-[0.18em] text-muted">
+        <div class="max-w-6xl mx-auto flex flex-col gap-4 items-center text-center text-[11px] uppercase tracking-[0.18em] text-muted">
             <p>&copy; 2026 Sofia Kakkava Consulting</p>
             <nav class="flex flex-wrap justify-center gap-x-6 gap-y-2">
                 <a href="https://www.instagram.com/sofiakakkavacoach/" target="_blank" rel="noopener" class="hover:text-ink">Instagram</a>

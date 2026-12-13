@@ -275,7 +275,22 @@
     });
   }
 
+  /* ---------- Scroll reveal (see "Motion" in src/site.css) ---------- */
+  function reveal() {
+    var els = document.querySelectorAll('[data-animate]');
+    if (!els.length || !document.documentElement.classList.contains('sk-motion')) return;
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        en.target.classList.add('is-in');
+        io.unobserve(en.target);
+      });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0 });
+    els.forEach(function (el) { io.observe(el); });
+  }
+
   function init() {
+    reveal();
     bindForms();
     bindFaqs();
     greet();

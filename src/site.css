@@ -22,10 +22,14 @@
   .pill { @apply inline-block bg-ink text-white px-5 py-2 rounded-full text-[11px] font-bold tracking-[0.2em] uppercase; }
 
   /* Highlighter mark in book-cover yellow: used once or twice per page, never as decoration */
-  .mark { background: linear-gradient(transparent 62%, #FDC108 62%, #FDC108 92%, transparent 92%); padding: 0 .08em; }
+  .mark { background: linear-gradient(transparent 62%, #FDC108 62%, #FDC108 92%, transparent 92%) no-repeat 0 0 / 100% 100%; padding: 0 .08em;
+    transition: background-size 1.1s cubic-bezier(.22,1,.36,1) .55s; }
 
-  .btn { @apply inline-flex items-center justify-center gap-2 h-14 px-8 rounded-lg font-bold text-xs uppercase tracking-[0.18em] transition-colors duration-200 text-center; }
-  .btn-primary { @apply btn bg-ink text-white hover:bg-neutral-800; }
+  .btn { @apply inline-flex items-center justify-center gap-2 h-14 px-8 rounded-lg font-bold text-xs uppercase tracking-[0.18em] text-center;
+    transition: background-color .2s, color .2s, transform .25s cubic-bezier(.22,1,.36,1), box-shadow .25s; }
+  .btn [aria-hidden="true"] { display: inline-block; transition: transform .25s cubic-bezier(.22,1,.36,1); }
+  .btn:hover [aria-hidden="true"] { transform: translateX(4px); }
+  .btn-primary { @apply btn bg-ink text-white hover:bg-neutral-800 hover:-translate-y-0.5 hover:shadow-[0_14px_30px_-14px_rgba(20,20,20,0.6)]; }
   .btn-outline { @apply btn border border-ink text-ink bg-transparent hover:bg-ink hover:text-white; }
   .btn[disabled] { @apply opacity-70 cursor-wait; }
 
@@ -40,6 +44,9 @@
   .field-label { @apply block text-[11px] font-semibold uppercase tracking-[0.18em] text-muted mb-2; }
 
   .card { @apply bg-white border border-line rounded-2xl; }
+  /* Gentle lift for cards that sit in a row */
+  .card-lift { transition: transform .35s cubic-bezier(.22,1,.36,1), box-shadow .35s, border-color .35s; }
+  .card-lift:hover { transform: translateY(-4px); border-color: #d9d1c5; box-shadow: 0 22px 40px -28px rgba(20,20,20,.35); }
 
   .step-no { @apply font-serif text-4xl text-ink/25; }
 
@@ -53,6 +60,23 @@
   /* Consent banner */
   .consent { @apply fixed bottom-4 left-4 right-4 md:left-auto md:max-w-md z-[60] bg-white border border-line rounded-2xl shadow-xl p-5 text-sm text-muted; }
 }
+
+/* ---------- Motion ----------
+   Elements marked data-animate start hidden only when <html> has .sk-motion, which the inline
+   head script adds for visitors without reduced motion (and removes again if site.js never loads),
+   so content is never stuck invisible. site.js adds .is-in as each element scrolls into view.
+   Stagger with style="--d:150ms". Variants: data-animate (fade up), ="fade", ="zoom". */
+.sk-motion [data-animate] {
+  opacity: 0; transform: translateY(28px);
+  transition: opacity .9s cubic-bezier(.22,1,.36,1), transform .9s cubic-bezier(.22,1,.36,1);
+  transition-delay: var(--d, 0ms);
+}
+.sk-motion [data-animate="fade"] { transform: none; }
+.sk-motion [data-animate="zoom"] { transform: scale(.94); }
+.sk-motion [data-animate].is-in { opacity: 1; transform: none; }
+/* the highlighter sweeps across once its heading has arrived */
+.sk-motion [data-animate]:not(.is-in) .mark { background-size: 0% 100%; }
+/* hover lifts (.card-lift) go on an element inside the animated wrapper, so the two transitions never fight */
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
