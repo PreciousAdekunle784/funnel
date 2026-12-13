@@ -5,10 +5,20 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>The Freedom Office | Sofia Kakkava</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap"
-        rel="stylesheet">
+    <meta name="description" content="The Freedom Office: How to Thrive as a Digital Nomad, the book by Sofia Kakkava.">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="The Freedom Office | Sofia Kakkava">
+    <meta property="og:description" content="The Freedom Office: How to Thrive as a Digital Nomad, the book by Sofia Kakkava.">
+    <meta property="og:image" content="https://preciousadekunle784.github.io/funnel/assets/img/og-image.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23141414'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='36' font-style='italic' fill='%23FDC108' text-anchor='middle'%3ES%3C/text%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/site.css">
+    <script src="assets/js/config.js" defer></script>
+    <script src="assets/js/site.js" defer></script>
+
     <style>
         /* CORE SETTINGS */
         html {
@@ -36,15 +46,15 @@
         }
 
         .text-gold {
-            color: #d4af37;
+            color: #8A6800;
         }
 
         .bg-gold {
-            background-color: #d4af37;
+            background-color: #FDC108;
         }
 
         .border-gold {
-            border-color: #d4af37;
+            border-color: #FDC108;
         }
 
         /* ANIMATIONS */
@@ -72,7 +82,7 @@
             height: 1px;
             bottom: 0;
             left: 0;
-            background-color: #d4af37;
+            background-color: #FDC108;
             transition: width 0.3s ease-out;
         }
 
@@ -81,7 +91,7 @@
         }
 
         .nav-link:hover {
-            color: #d4af37;
+            color: #FDC108;
         }
 
         /* BOOK 3D EFFECT */
@@ -130,51 +140,39 @@
                 left: 100%;
             }
         }
+    
+        /* Brand alignment: book-cover yellow replaces stock gold; no shimmer */
+        .shimmer-btn::after { display: none !important; }
+        .nav-link:hover { color: #141414; }
+        .bg-black .text-gold { color: #FDC108; }
     </style>
 </head>
 
 <body>
 
-    <nav
-        class="fixed top-0 left-0 w-full z-50 px-8 py-6 md:px-12 flex justify-between items-center bg-white/95 backdrop-blur-sm border-b border-gray-100 transition-all duration-300">
-        <a href="index.html"
-            class="text-xl md:text-2xl font-bold italic tracking-tighter uppercase font-sans hover:opacity-80 transition">
-            SOFIA KAKKAVA<span class="text-[0.6em] align-top relative top-1 not-italic">®</span>
-        </a>
-        <div class="hidden md:flex gap-8 items-center">
-            <a href="index.html"
-                class="nav-link text-[10px] font-bold tracking-[0.2em] uppercase transition-colors">Home</a>
-            <a href="apply.html"
-                class="nav-link text-[10px] font-bold tracking-[0.2em] uppercase transition-colors">Programs</a>
-            <a href="book.html"
-                class="nav-link text-[10px] font-bold tracking-[0.2em] uppercase transition-colors text-gold">The
-                Book</a>
-            <a href="https://www.amazon.com/Freedom-Office-thrive-Digital-Nomad/dp/166577651X" target="_blank"
-                class="shimmer-btn px-6 py-3 bg-black text-white text-[9px] font-bold tracking-[0.2em] uppercase rounded-lg hover:bg-gray-800 hover:-translate-y-1 transition-all duration-300 shadow-md">
-                Buy Now
-            </a>
+    <nav class="fixed top-0 left-0 w-full z-50 px-6 py-4 md:px-12 flex justify-between items-center bg-white/95 backdrop-blur-sm border-b border-line">
+        <a href="index.html" class="logo">Sofia Kakkava</a>
+        <div class="hidden md:flex items-center gap-8 text-[11px] font-semibold uppercase tracking-[0.18em]">
+            <a href="work-with-me.html" class="text-muted hover:text-ink">Work with me</a>
+            <a href="course.html" class="text-muted hover:text-ink">Courses</a>
+            <a href="book.html" class="text-ink">The book</a>
+            <a href="speaking.html" class="text-muted hover:text-ink">Speaking</a>
+            <a href="apply.html" class="btn-primary h-10 px-5 text-[10px]">Book a call</a>
         </div>
-        <a href="https://www.amazon.com/Freedom-Office-thrive-Digital-Nomad/dp/166577651X"
-            class="md:hidden text-[10px] font-bold tracking-[0.2em] uppercase border-b border-black pb-0.5">
-            Buy
-        </a>
+        <a href="apply.html" class="md:hidden btn-primary h-10 px-5 text-[10px]">Book a call</a>
     </nav>
 
     <section class="pt-40 pb-24 px-6 text-center bg-cream border-b border-gray-100 relative overflow-hidden">
-        <div class="absolute top-0 left-0 w-full h-full opacity-5 pointer-events-none">
-            <div class="absolute top-20 right-20 w-96 h-96 bg-gold rounded-full blur-[150px]"></div>
-        </div>
 
         <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-16 items-center fade-in relative z-10">
             <div class="book-container flex justify-center order-2 md:order-1">
-                <img src="47.png" alt="The Freedom Office Book Cover"
+                <img src="assets/img/freedom-office-book.jpg" width="793" height="704" alt="The Freedom Office Book Cover"
                     class="book-cover w-[300px] md:w-[400px] object-cover rounded-r-xl border-l-4 border-gray-800 shadow-2xl">
             </div>
 
             <div class="text-left order-1 md:order-2">
                 <span
-                    class="inline-block px-4 py-1 mb-6 text-[10px] font-bold tracking-[0.2em] uppercase bg-black text-white rounded-full">Best
-                    Seller</span>
+                    class="inline-block px-4 py-1 mb-6 text-[10px] font-bold tracking-[0.2em] uppercase bg-black text-white rounded-full">The book</span>
                 <h1 class="text-5xl md:text-7xl font-serif mb-6 leading-tight text-black">
                     The Freedom <br>
                     <span class="italic text-gray-500">Office.</span>
@@ -203,7 +201,7 @@
             <div class="space-y-6 text-gray-600 text-lg leading-relaxed mb-12">
                 <p>For years, I watched entrepreneurs chase success the wrong way hustling harder, burning out faster,
                     and building businesses that felt more like cages than dreams.</p>
-                <p>I wrote <strong>The Freedom Office™</strong> because I believe success should be lighter. Cleaner.
+                <p>I wrote <strong>The Freedom Office</strong> because I believe success should be lighter. Cleaner.
                     Aligned.</p>
                 <p>This is not theory. It’s the culmination of everything I learned traveling the world, scaling a
                     global coaching brand, and helping hundreds of entrepreneurs build businesses they are proud of.</p>
@@ -265,7 +263,7 @@
                 <div
                     class="bg-white/5 border border-white/10 p-8 rounded-2xl hover:bg-white/10 transition-colors fade-in">
                     <div class="text-gold text-sm font-bold uppercase tracking-widest mb-4">Chapter 01</div>
-                    <h4 class="font-serif text-xl font-bold mb-4">The Freedom Office™ Framework</h4>
+                    <h4 class="font-serif text-xl font-bold mb-4">The Freedom Office Framework</h4>
                     <p class="text-gray-400 text-sm leading-relaxed">The step-by-step blueprint to build a business that
                         runs with clarity, simplicity, and alignment.</p>
                 </div>
@@ -312,7 +310,7 @@
         <div class="max-w-4xl mx-auto fade-in">
             <div
                 class="w-24 h-24 mx-auto bg-gray-200 rounded-full overflow-hidden mb-8 shadow-xl border-2 border-white">
-                <img src="sofia photo.png" alt="Sofia Kakkava" class="w-full h-full object-cover">
+                <img src="assets/img/sofia-amsterdam-portrait.jpg" loading="lazy" alt="Sofia Kakkava" class="w-full h-full object-cover">
             </div>
             <h2 class="text-3xl md:text-5xl font-serif mb-6">"Freedom isn’t something you find."</h2>
             <p class="text-gray-600 text-lg leading-relaxed mb-10 max-w-2xl mx-auto">
@@ -327,11 +325,22 @@
                 Start Reading Now
             </a>
             <p class="text-xs text-gray-400 mt-4 uppercase tracking-widest">Available on Amazon Worldwide</p>
+            <p class="text-muted mt-12">Want help putting it into practice in your coaching business?
+                <a href="index.html" class="text-link text-ink font-semibold">Watch my free training</a></p>
         </div>
     </section>
 
-    <footer class="bg-white py-12 text-center border-t border-gray-100">
-        <p class="text-[10px] uppercase tracking-[0.2em] text-gray-400">© 2026 Sofia Kakkava Consulting</p>
+    <footer class="bg-white py-10 px-6 border-t border-line">
+        <div class="max-w-6xl mx-auto flex flex-col md:flex-row gap-4 justify-between items-center text-[11px] uppercase tracking-[0.18em] text-muted">
+            <p>&copy; 2026 Sofia Kakkava Consulting</p>
+            <nav class="flex flex-wrap justify-center gap-x-6 gap-y-2">
+                <a href="work-with-me.html" class="hover:text-ink">Work with me</a>
+                <a href="mailto:hello@sofiakakkava.com" class="hover:text-ink">Contact</a>
+                <a href="https://www.instagram.com/sofiakakkavacoach/" target="_blank" rel="noopener" class="hover:text-ink">Instagram</a>
+                <a href="legal.html#terms" class="hover:text-ink">Terms</a>
+                <a href="legal.html#privacy" class="hover:text-ink">Privacy</a>
+            </nav>
+        </div>
     </footer>
 
     <script>

@@ -1,0 +1,12 @@
+{
+  "name": "sofia-kakkava-funnel",
+  "private": true,
+  "description": "Static funnel for Sofia Kakkava. Run `npm run build:css` after changing classes in any .html or assets/js file.",
+  "scripts": {
+    "build:css": "tailwindcss -i ./src/site.css -o ./assets/css/site.css --minify",
+    "watch:css": "tailwindcss -i ./src/site.css -o ./assets/css/site.css --watch"
+  },
+  "devDependencies": {
+    "tailwindcss": "^3.4.19"
+  }
+}

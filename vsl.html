@@ -4,736 +4,292 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sofia Kakkava | The Roadmap </title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@700&display=swap"
-        rel="stylesheet">
-    <style>
-        /* CORE STYLES */
-        body {
-            font-family: 'Inter', sans-serif;
-            background: #000;
-            margin: 0;
-            color: #fff;
-            overflow-x: hidden;
-        }
-
-        h1,
-        h2,
-        h3,
-        h4 {
-            font-family: 'Playfair Display', serif;
-        }
-
-        /* --- UNIQUE ANIMATION: FLOATING STARDUST --- */
-        #particle-canvas {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: 0;
-            pointer-events: none;
-        }
-
-        /* EXISTING ANIMATIONS */
-        @keyframes colorShift {
-            0% {
-                color: #fff;
-            }
-
-            50% {
-                color: #d4af37;
-            }
-
-            100% {
-                color: #fff;
-            }
-        }
-
-        .animate-color-shift {
-            animation: colorShift 8s infinite ease-in-out;
-        }
-
-        @keyframes glowing-border {
-            0% {
-                box-shadow: 0 0 5px #fff, 0 0 10px #fff, 0 0 15px #d4af37, 0 0 20px #d4af37;
-            }
-
-            50% {
-                box-shadow: 0 0 10px #fff, 0 0 20px #fff, 0 0 25px #d4af37, 0 0 30px #d4af37;
-            }
-
-            100% {
-                box-shadow: 0 0 5px #fff, 0 0 10px #fff, 0 0 15px #d4af37, 0 0 20px #d4af37;
-            }
-        }
-
-        .glowing-cta {
-            animation: glowing-border 2s infinite alternate;
-            transition: all 0.3s ease;
-        }
-
-        /* LAYOUT */
-        .fixed-hero {
-            position: relative;
-            width: 100%;
-            min-height: auto;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: flex-start;
-            padding-top: 7rem;
-            padding-bottom: 1rem;
-            z-index: 1;
-            text-align: center;
-        }
-
-        .scrolling-container {
-            position: relative;
-            z-index: 10;
-            margin-top: 0;
-            background: transparent;
-        }
-
-        .content-section {
-            width: 100%;
-            min-height: auto;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            padding: 3rem 2rem;
-            position: relative;
-        }
-
-        .bg-dark {
-            background: transparent;
-        }
-
-        .bg-light {
-            background: #fff;
-            color: #000;
-        }
-
-        /* COMPONENTS */
-        .video-box {
-            width: 90%;
-            max-width: 960px;
-            aspect-ratio: 16 / 9;
-            background: #0a0a0a;
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 2.5rem;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin-bottom: 2rem;
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
-            overflow: hidden;
-        }
-
-        .glass-card {
-            background: rgba(255, 255, 255, 0.03);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            padding: 2rem;
-            border-radius: 2rem;
-            transition: all 0.3s ease;
-        }
-
-        .glass-card:hover {
-            background: rgba(255, 255, 255, 0.05);
-            border-color: rgba(255, 255, 255, 0.3);
-        }
-
-        /* FAQ */
-        .faq-item {
-            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-            width: 100%;
-            max-width: 800px;
-        }
-
-        .faq-button {
-            width: 100%;
-            padding: 1.5rem 0;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            cursor: pointer;
-            text-align: left;
-        }
-
-        .faq-content {
-            max-height: 0;
-            overflow: hidden;
-            transition: max-height 0.4s ease-out;
-            color: #9ca3af;
-            line-height: 1.6;
-        }
-
-        .faq-item.active .faq-content {
-            max-height: 300px;
-            padding-bottom: 2rem;
-        }
-
-        .faq-item.active svg {
-            transform: rotate(180deg);
-        }
-
-        /* UTILS */
-        .email-float {
-            position: fixed;
-            bottom: 40px;
-            right: 40px;
-            background: #fff;
-            width: 65px;
-            height: 65px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            z-index: 1000;
-            box-shadow: 0 10px 30px rgba(255, 255, 255, 0.2);
-            transition: transform 0.3s ease;
-        }
-
-        .email-float:hover {
-            transform: scale(1.1);
-        }
-
-        .form-input {
-            width: 100%;
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            padding: 1rem 1.5rem;
-            border-radius: 1rem;
-            color: #fff;
-            outline: none;
-            transition: all 0.3s ease;
-        }
-
-        .form-input:focus {
-            background: rgba(255, 255, 255, 0.1);
-            border-color: #fff;
-        }
-
-        .brand-nav {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            z-index: 100;
-            padding: 1.5rem 3rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            background: rgba(0, 0, 0, 0.6);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-        }
-
-        .nav-btn {
-            font-size: 0.75rem;
-            text-transform: uppercase;
-            letter-spacing: 0.2em;
-            font-weight: 600;
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            padding: 0.75rem 1.5rem;
-            border-radius: 9999px;
-            transition: all 0.3s ease;
-        }
-
-        .nav-btn:hover {
-            background: #fff;
-            color: #000;
-            border-color: #fff;
-        }
-    </style>
+    <title>Sofia Kakkava | The training</title>
+    <meta name="description" content="How coaches grow to $25k months and stay free while they do it. A free training from Sofia Kakkava, coaching psychologist (MSc, MBA).">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="How coaches grow to $25k months, and stay free while they do it">
+    <meta property="og:description" content="A free training from Sofia Kakkava, coaching psychologist and author of The Freedom Office.">
+    <meta property="og:image" content="https://preciousadekunle784.github.io/funnel/assets/img/og-image.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23141414'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='36' font-style='italic' fill='%23FDC108' text-anchor='middle'%3ES%3C/text%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/site.css">
+    <script src="assets/js/config.js" defer></script>
+    <script src="assets/js/site.js" defer></script>
 </head>
 
-<body>
+<body class="bg-white" data-sk-page-event="ViewContent">
 
-    <canvas id="particle-canvas"></canvas>
-
-    <a href="mailto:hello@sofiakakkava.com" class="email-float" title="Email Sofia">
-        <svg class="w-8 h-8 text-black" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-        </svg>
-    </a>
-
-    <nav class="brand-nav">
-        <div class="text-xl md:text-2xl font-bold tracking-tighter uppercase italic text-white cursor-pointer"
-            onclick="window.scrollTo(0,0)">
-            SOFIA KAKKAVA<span class="text-gray-500">.</span>
-        </div>
-        <div class="flex items-center gap-6">
-            <a href="apply.html" class="nav-btn text-white hover:text-black">Apply Now</a>
-        </div>
+    <nav class="fixed top-0 left-0 w-full z-50 px-6 py-4 md:px-12 flex justify-between items-center bg-white/95 backdrop-blur-sm border-b border-line">
+        <a href="index.html" class="logo">Sofia Kakkava</a>
+        <a href="apply.html" class="btn-outline h-10 px-5 text-[10px]">Book a call</a>
     </nav>
 
-    <div class="fixed-hero px-6" id="heroSection">
-        <h1
-            class="text-5xl md:text-7xl mb-6 leading-tight font-bold max-w-6xl tracking-tight animate-color-shift relative z-10">
-            How To Double Your Income <br>
-            <span class="italic text-gray-600">Without</span> Doubling Your Work.
-        </h1>
-        <p class="text-lg md:text-xl text-gray-400 max-w-3xl leading-relaxed relative z-10">
-            In the next 10 minutes, I will show you the exact plan to get your time back while your business grows.
-        </p>
-    </div>
+    <!-- 1. ATTENTION: same promise as the opt-in, and a reason to watch -->
+    <header class="pt-28 md:pt-36 pb-16 md:pb-24 px-6 bg-cream">
+        <div class="max-w-4xl mx-auto text-center">
+            <p data-sk-greet="Thanks, {name}. Your training is ready below." hidden class="text-sm text-muted mb-5"></p>
+            <p class="eyebrow mb-6">Free training for coaches</p>
+            <h1 class="text-[2.4rem] leading-[1.08] md:text-6xl tracking-tight font-medium mb-6">
+                How coaches grow to $25k months
+                <span class="block italic text-muted font-normal">and stay free while they do it.</span>
+            </h1>
+            <p class="text-lg md:text-xl text-muted leading-relaxed max-w-2xl mx-auto mb-10">
+                Watch this before you book a call. It explains how I work with coaches, so you can decide whether
+                it's right for you.
+            </p>
+        </div>
 
-    <div class="scrolling-container">
-
-        <div class="content-section bg-dark">
-            <div class="video-box">
-                <iframe class="w-full h-full rounded-[2.5rem]"
-                    src="https://www.youtube.com/embed/ZLpUxU4epT8?rel=0&modestbranding=1"
-                    title="Watch this to get more clients" frameborder="0"
+        <div class="max-w-4xl mx-auto">
+            <div class="relative w-full aspect-video rounded-2xl overflow-hidden bg-ink shadow-[0_30px_70px_-30px_rgba(20,20,20,0.45)]">
+                <iframe class="absolute inset-0 w-full h-full"
+                    src="https://www.youtube-nocookie.com/embed/ZLpUxU4epT8?rel=0&amp;modestbranding=1"
+                    title="Free training: how coaches grow to $25k months" frameborder="0"
                     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                    allowfullscreen>
-                </iframe>
+                    referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
             </div>
-            <div class="text-center animate-pulse-slow">
-                <a href="apply.html"
-                    class="inline-block bg-white text-black px-16 py-6 rounded-2xl font-bold uppercase tracking-[0.3em] glowing-cta shadow-xl">
-                    Apply for a Strategy Session
-                </a>
 
-            </div>
-        </div>
-
-        <div class="content-section bg-light">
-            <div class="max-w-6xl mx-auto px-6 grid md:grid-cols-2 gap-20 items-center">
-                <div class="order-2 md:order-1 text-left">
-                    <h2 class="text-xs font-bold tracking-[0.4em] uppercase text-gray-400 mb-4">About Me</h2>
-                    <h3 class="text-4xl md:text-5xl mb-6 font-bold leading-tight">Sofia Kakkava <br><span
-                            class="text-gray-400 font-light text-2xl">(MSc, MBA)</span></h3>
-                    <div class="space-y-4 text-gray-600 leading-relaxed text-lg">
-                        <p class="font-medium text-black">Making lots of money without freedom feels like a trap.</p>
-                        <p>I’ve lived the life everyone says they want. By age 13, I was a <strong>World Champion
-                                Martial Artist</strong>. By my late twenties, I was a <strong>Top Boss</strong> at big
-                            global companies.</p>
-                        <p>I had the fancy title and the money but I was tired and unhappy. I didn't own my time. So I
-                            quit. I moved to the jungles of South America and built my success again, my way.</p>
-                        <p>Today, as a <strong>Top Business Coach</strong>, I don't just teach you business tricks. I
-                            help you build a life where you are truly free.</p>
-                    </div>
-                </div>
-                <div
-                    class="order-1 md:order-2 aspect-[4/5] bg-gray-100 rounded-[3rem] shadow-2xl overflow-hidden relative group">
-                    <img src="sofia photo.png" alt="Sofia Kakkava Professional Portrait"
-                        class="absolute inset-0 w-full h-full object-cover">
-                </div>
-            </div>
-        </div>
-
-        <div class="content-section bg-dark">
-            <div class="max-w-6xl mx-auto px-6 grid md:grid-cols-2 gap-20 items-center">
-                <div
-                    class="order-1 aspect-[4/5] bg-white/5 rounded-[3rem] shadow-2xl overflow-hidden relative group border border-white/10">
-                    <img src="43.png" alt="Breaking the Ceiling"
-                        class="absolute inset-0 w-full h-full object-cover opacity-80 group-hover:opacity-100">
-                </div>
-                <div class="order-2 text-left">
-                    <h2 class="text-xs font-bold tracking-[0.4em] uppercase text-gray-500 mb-4">The Real Problem</h2>
-                    <h3 class="text-4xl md:text-5xl mb-6 font-bold leading-tight">You Are The One <br><span
-                            class="text-gray-400 font-light italic">Stopping Your Growth.</span></h3>
-                    <div class="space-y-4 text-gray-300 leading-relaxed text-lg mb-8 font-medium">
-                        <p>Let’s be honest. You aren't stuck because you are lazy. You probably work harder than anyone
-                            else. You answer emails and calls until you are exhausted.</p>
-                        <p class="text-white border-l-2 border-yellow-600 pl-4 italic">But working harder is actually
-                            why you are stuck.</p>
-                        <p>You built a business that needs <strong>you</strong> every single second. If you stop
-                            working, the money stops coming. That’s not a business; that is just a hard job.</p>
-                        <p>To make $50k a month, you don't need to do *more*. You need to fire yourself from the daily
-                            work and build a system that runs without you.</p>
-                    </div>
-                    <a href="apply.html"
-                        class="inline-block bg-white text-black px-12 py-5 rounded-xl font-bold uppercase tracking-[0.2em] glowing-cta shadow-xl text-sm">
-                        Apply for a Strategy Session
-                    </a>
-                </div>
-            </div>
-        </div>
-
-        <div class="content-section bg-dark">
-            <div class="max-w-6xl mx-auto text-center px-6">
-                <h2 class="text-xs font-bold tracking-[0.5em] uppercase text-gray-500 mb-4">How We Do It</h2>
-                <h3 class="text-4xl md:text-6xl mb-12 italic font-serif">The SKC Method</h3>
-                <div class="grid md:grid-cols-3 gap-8 text-left">
-                    <div class="glass-card">
-                        <h4 class="text-xl font-bold mb-4 uppercase tracking-widest text-white">01. Clear Offer</h4>
-                        <p class="text-gray-400 text-sm leading-relaxed">We figure out exactly what makes you special.
-                            No more guessing. We create an offer so good people feel silly saying no.</p>
-                    </div>
-                    <div class="glass-card">
-                        <h4 class="text-xl font-bold mb-4 uppercase tracking-widest text-white">02. Systems</h4>
-                        <p class="text-gray-400 text-sm leading-relaxed">We build a machine for your business. From
-                            finding clients to helping them, we make it automatic so you don't burn out.</p>
-                    </div>
-                    <div class="glass-card">
-                        <h4 class="text-xl font-bold mb-4 uppercase tracking-widest text-white">03. Mindset</h4>
-                        <p class="text-gray-400 text-sm leading-relaxed">We help you think like a CEO, not a worker. You
-                            will build the confidence to lead a big company and handle big success.</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <div class="content-section bg-white text-black">
-            <div class="max-w-5xl mx-auto text-center mb-12 px-6">
-                <h2 class="text-xs font-bold tracking-[0.4em] uppercase text-gray-400 mb-4">The Secret</h2>
-                <h3 class="text-3xl md:text-5xl font-bold leading-tight mb-6 text-black">
-                    We Don't "Guess" Growth. <br>
-                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-yellow-200 to-yellow-600 italic">We
-                        Engineer It.</span>
-                </h3>
-                <p class="text-gray-600 text-lg leading-relaxed max-w-3xl mx-auto font-light">
-                    Stop treating your business like a casino. Most coaches just hope a post goes viral to make money.
-                    We stop "hoping" and start building. We use a **Smart Plan** that makes hitting $50k/month happen by
-                    design, not luck.
+            <div class="text-center mt-10">
+                <a href="apply.html" class="btn-primary px-12">Book your strategy call</a>
+                <p class="text-sm text-muted mt-5">
+                    Prefer to talk first? <a href="https://ig.me/m/sofiakakkavacoach" target="_blank" rel="noopener" class="text-link text-ink font-semibold">DM me &ldquo;GROW&rdquo; on Instagram</a>
                 </p>
             </div>
+        </div>
+    </header>
 
-            <div class="max-w-6xl mx-auto grid md:grid-cols-3 gap-8 px-6">
-                <div class="p-10 border-l-4 border-yellow-600 bg-gray-50 hover:bg-gray-100 transition-colors group">
-                    <div class="mb-6 flex justify-between items-end">
-                        <span
-                            class="text-yellow-600 text-6xl font-serif opacity-30 group-hover:opacity-100 transition-opacity">01</span>
-                    </div>
-                    <h4 class="text-xl font-bold text-black mb-4 uppercase tracking-widest">Build Assets</h4>
-                    <p class="text-gray-500 text-sm leading-relaxed">Rich people don't trade time for money. They build
-                        things that sell for them. We stop you from "Hunting" for clients every day and help you build a
-                        system that brings clients to you.</p>
-                </div>
-                <div class="p-10 border-l-4 border-gray-400 bg-gray-50 hover:bg-gray-100 transition-colors group">
-                    <div class="mb-6">
-                        <span
-                            class="text-black text-6xl font-serif opacity-30 group-hover:opacity-100 transition-opacity">02</span>
-                    </div>
-                    <h4 class="text-xl font-bold text-black mb-4 uppercase tracking-widest">Think Like A Boss</h4>
-                    <p class="text-gray-500 text-sm leading-relaxed">Your business can't grow bigger than your mindset.
-                        We change your brain from "Tired Worker" to "Smart CEO" before the money even hits your bank
-                        account.</p>
-                </div>
-                <div class="p-10 border-l-4 border-gray-400 bg-gray-50 hover:bg-gray-100 transition-colors group">
-                    <div class="mb-6">
-                        <span
-                            class="text-black text-6xl font-serif opacity-30 group-hover:opacity-100 transition-opacity">03</span>
-                    </div>
-                    <h4 class="text-xl font-bold text-black mb-4 uppercase tracking-widest">The Machine</h4>
-                    <p class="text-gray-500 text-sm leading-relaxed">Chaos cannot scale. We install simple, boring steps
-                        for selling and delivering your work. When things are predictable, you are finally free.</p>
-                </div>
+    <!-- 2. RECOGNITION -->
+    <section class="py-20 md:py-28 px-6 bg-white">
+        <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-10 lg:gap-20">
+            <div>
+                <p class="eyebrow mb-5">The real problem</p>
+                <h2 class="text-4xl md:text-5xl leading-tight">You're not stuck because you're not working hard enough.</h2>
+            </div>
+            <div class="space-y-6 text-lg text-muted leading-relaxed">
+                <p>You probably work harder than most. You answer messages late, say yes to every call and give clients more than they paid for.</p>
+                <p class="font-serif italic text-2xl text-ink border-l-2 border-sun pl-5">But working harder is exactly why you're stuck.</p>
+                <p>Your business has no structure to carry you: no clear offer, no simple path from content to conversation, no sales process you trust. So every month starts from zero.</p>
+                <p>Growing to $25k months doesn't take more hours. It takes a clearer offer, a repeatable way to enrol clients, and the confidence to charge what your work is worth.</p>
             </div>
         </div>
+    </section>
 
-        <div class="content-section bg-dark">
-            <div class="max-w-6xl mx-auto px-6 text-center">
-                <h2 class="text-xs font-bold tracking-[0.4em] uppercase text-gray-500 mb-4">Client Wins</h2>
-                <h3 class="text-3xl md:text-5xl font-bold leading-tight mb-12">Results That Speak <br> <span
-                        class="text-gray-400 italic">Louder Than Words.</span></h3>
-
-                <div class="grid md:grid-cols-2 gap-8 mb-8">
-                    <div class="bg-black border border-white/10 rounded-2xl overflow-hidden aspect-video shadow-2xl">
-                        <iframe class="w-full h-full"
-                            src="https://www.youtube.com/embed/SJ-MZTPYPsY?rel=0&modestbranding=1" title="Testimonial 1"
-                            frameborder="0"
-                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                            allowfullscreen></iframe>
-                    </div>
-                    <div class="bg-black border border-white/10 rounded-2xl overflow-hidden aspect-video shadow-2xl">
-                        <iframe class="w-full h-full"
-                            src="https://www.youtube.com/embed/bFnT7NVyds4?rel=0&modestbranding=1" title="Testimonial 2"
-                            frameborder="0"
-                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                            allowfullscreen></iframe>
-                    </div>
-                </div>
-
-                <div class="grid md:grid-cols-3 gap-8 mb-12">
-                    <div class="bg-white/5 border border-white/10 p-8 rounded-3xl text-left relative">
-                        <div class="text-yellow-500 text-4xl font-serif mb-2">“</div>
-                        <p class="text-gray-300 text-sm mb-6 leading-relaxed">"Sofia is an expert! My change working
-                            with her is huge. I went from doubting myself to becoming a confident person who knows my
-                            value."</p>
-                        <div class="flex items-center gap-4">
-                            <div
-                                class="w-10 h-10 bg-gray-700 rounded-full flex items-center justify-center font-bold text-xs">
-                                EM</div>
-                            <div>
-                                <p class="font-bold text-white text-sm">Eugenia Merkou</p>
-                                <p class="text-[10px] text-gray-500 uppercase tracking-wider">Business Coach</p>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="bg-white/5 border border-white/10 p-8 rounded-3xl text-left relative">
-                        <div class="text-yellow-500 text-4xl font-serif mb-2">“</div>
-                        <p class="text-gray-300 text-sm mb-6 leading-relaxed">"Sofia is a great business coach! She
-                            always encourages me to grow my business by changing my mindset to a new level!"</p>
-                        <div class="flex items-center gap-4">
-                            <div
-                                class="w-10 h-10 bg-gray-700 rounded-full flex items-center justify-center font-bold text-xs">
-                                MG</div>
-                            <div>
-                                <p class="font-bold text-white text-sm">Maria Galani</p>
-                                <p class="text-[10px] text-gray-500 uppercase tracking-wider">Entrepreneur</p>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="bg-white/5 border border-white/10 p-8 rounded-3xl text-left relative">
-                        <div class="text-yellow-500 text-4xl font-serif mb-2">“</div>
-                        <p class="text-gray-300 text-sm mb-6 leading-relaxed">"I just attended the Mastery Business
-                            Bootcamp with Sofia. It is really interactive and trustworthy. Highly recommended!"</p>
-                        <div class="flex items-center gap-4">
-                            <div
-                                class="w-10 h-10 bg-gray-700 rounded-full flex items-center justify-center font-bold text-xs">
-                                MP</div>
-                            <div>
-                                <p class="font-bold text-white text-sm">Murielle Paternostre</p>
-                                <p class="text-[10px] text-gray-500 uppercase tracking-wider">Bootcamp Attendee</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="flex flex-col items-center gap-6">
-                    <a href="apply.html"
-                        class="inline-block bg-white text-black px-16 py-6 rounded-2xl font-bold uppercase tracking-[0.3em] glowing-cta shadow-xl">
-                        Apply for a Strategy Session
-                    </a>
-                </div>
+    <!-- 3. DESIRE: what changes, then how -->
+    <section class="py-20 md:py-28 px-6 bg-sand">
+        <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-12 lg:gap-20 items-center">
+            <img src="assets/img/sofia-colombia.jpg" alt="Sofia Kakkava above the lakes of Guatap&eacute;, Colombia" width="795" height="583" loading="lazy" class="w-full rounded-[2rem] object-cover">
+            <div>
+                <p class="eyebrow mb-5">What we work towards</p>
+                <h2 class="text-4xl md:text-5xl leading-tight mb-8">A business that pays you well <em class="text-muted">and gives you your life back.</em></h2>
+                <ul class="space-y-5 text-lg text-muted leading-relaxed">
+                    <li class="flex gap-4"><span class="mt-2.5 w-2 h-2 rounded-full bg-sun shrink-0"></span><span>Clients come from conversations you start on purpose, not from luck or the algorithm.</span></li>
+                    <li class="flex gap-4"><span class="mt-2.5 w-2 h-2 rounded-full bg-sun shrink-0"></span><span>Your offer is clear enough that the right people say yes, and priced so the business can actually pay you.</span></li>
+                    <li class="flex gap-4"><span class="mt-2.5 w-2 h-2 rounded-full bg-sun shrink-0"></span><span>Selling feels like helping, because you're no longer arguing with your own doubts.</span></li>
+                    <li class="flex gap-4"><span class="mt-2.5 w-2 h-2 rounded-full bg-sun shrink-0"></span><span>Your week has room for a life, and you can work from wherever you choose.</span></li>
+                </ul>
             </div>
         </div>
+    </section>
 
-        <div class="content-section bg-dark">
-            <div class="max-w-4xl mx-auto px-6">
-                <div
-                    class="border border-yellow-600/30 bg-yellow-900/10 p-10 rounded-[3rem] text-center relative overflow-hidden">
-                    <div
-                        class="absolute top-0 left-1/2 -translate-x-1/2 w-full h-1 bg-gradient-to-r from-transparent via-yellow-500 to-transparent opacity-50">
-                    </div>
-                    <h3 class="text-2xl md:text-4xl font-bold mb-4 font-serif text-white">Our Big Promise</h3>
-                    <p class="text-gray-300 mb-6 leading-relaxed">
-                        We don't do "hope." We do results. If you use our plan and don't see a clear path to growing
-                        your business within the first 30 days, we will work with you personally until you do. We build
-                        success stories, not empty promises.
-                    </p>
-                    <div
-                        class="inline-block border border-white/20 px-6 py-2 rounded-full text-xs uppercase tracking-widest text-gray-400">
-                        No Risk For You
-                    </div>
+    <!-- Method: one section, her language, tied to her book -->
+    <section class="py-20 md:py-28 px-6 bg-white">
+        <div class="max-w-6xl mx-auto">
+            <div class="max-w-3xl mb-14">
+                <p class="eyebrow mb-5">How we work</p>
+                <h2 class="text-4xl md:text-6xl leading-tight mb-6">Stop winging it. <em class="text-muted">Start scaling strategically.</em></h2>
+                <p class="text-lg text-muted leading-relaxed">No hacks and no guesswork. A clear structure you implement with me, step by step, built on the two pillars of my book: mindset and action.</p>
+            </div>
+            <div class="grid md:grid-cols-3 gap-6">
+                <article class="card p-8 md:p-10">
+                    <p class="step-no mb-6">01</p>
+                    <h3 class="text-2xl mb-4">Clarity</h3>
+                    <p class="text-muted leading-relaxed">Your offer and positioning. Who you serve, what you solve, and a high-ticket offer that's easy to say yes to.</p>
+                </article>
+                <article class="card p-8 md:p-10">
+                    <p class="step-no mb-6">02</p>
+                    <h3 class="text-2xl mb-4">Structure</h3>
+                    <p class="text-muted leading-relaxed">Your business architecture. A simple path from content to conversation to client, and a sales process that fits who you are.</p>
+                </article>
+                <article class="card p-8 md:p-10">
+                    <p class="step-no mb-6">03</p>
+                    <h3 class="text-2xl mb-4">Mindset</h3>
+                    <p class="text-muted leading-relaxed">The psychology behind the numbers. Pricing with confidence, selling without pressure, and leading your business like its owner, using tools from <em>The Freedom Office</em>.</p>
+                </article>
+            </div>
+
+            <!-- Offer: the real programmes, presented as two routes -->
+            <div class="mt-16 grid md:grid-cols-2 gap-6">
+                <div class="rounded-2xl bg-cream border border-line p-8 md:p-10">
+                    <p class="eyebrow mb-4">12 weeks</p>
+                    <h3 class="text-2xl mb-3">Business Breakthrough Circle</h3>
+                    <p class="text-muted leading-relaxed">A no-fluff implementation accelerator. Weekly live sessions built around applying the work to your own business, with feedback.</p>
+                </div>
+                <div class="rounded-2xl bg-cream border border-line p-8 md:p-10">
+                    <p class="eyebrow mb-4">12 months</p>
+                    <h3 class="text-2xl mb-3">GEM VIP Mastermind</h3>
+                    <p class="text-muted leading-relaxed">A year of close support, including two live 3-day Business Mastery Bootcamps and monthly live coaching calls with me and my team.</p>
                 </div>
             </div>
-        </div>
-
-        <div class="content-section bg-dark">
-            <div class="text-center mb-8">
-                <h2 class="text-xs font-bold tracking-[0.4em] uppercase text-gray-500 mb-4">The Details</h2>
-                <h3 class="text-3xl md:text-5xl font-bold leading-tight text-white">
-                    Clear <span class="italic text-gray-400">Answers.</span>
-                </h3>
+            <div class="mt-10 flex flex-col sm:flex-row gap-5 sm:items-center">
+                <a href="apply.html" class="btn-primary px-12">Book your strategy call</a>
+                <p class="text-sm text-muted">On the call we work out which route fits, or whether neither does.</p>
             </div>
-            <div class="space-y-2 w-full flex flex-col items-center px-6 mb-12">
+        </div>
+    </section>
+
+    <!-- 4. AUTHORITY: her story, at her level -->
+    <section class="py-20 md:py-28 px-6 bg-cream">
+        <div class="max-w-6xl mx-auto grid md:grid-cols-[1.1fr_0.9fr] gap-12 lg:gap-20 items-center">
+            <div>
+                <p class="eyebrow mb-5">About me</p>
+                <h2 class="text-4xl md:text-5xl mb-2">Sofia Kakkava</h2>
+                <p class="text-muted mb-8">Coaching psychologist (MSc, MBA) &middot; Author of <em>The Freedom Office</em></p>
+                <div class="space-y-5 text-lg text-muted leading-relaxed">
+                    <p class="font-serif italic text-2xl text-ink">Making lots of money without freedom feels like a trap. I know, because I lived it.</p>
+                    <p>At 13, I became a world champion in martial arts. Later I worked in HR and leadership development at big global companies. I had the title and the salary, but I didn't own my time.</p>
+                    <p>So I left, and rebuilt my work around one question: what does a business look like when it's designed for freedom from day one?</p>
+                    <p>That question became my book, <a href="book.html" class="text-link text-ink"><em>The Freedom Office</em></a>, and the way I work with coaches today. I combine psychology with practical business strategy, so you grow your income and still recognise yourself in your business.</p>
+                </div>
+                <ul class="flex flex-wrap gap-3 mt-9 text-xs font-semibold uppercase tracking-[0.14em]">
+                    <li class="bg-white border border-line rounded-full px-4 py-2">Best Business Coach, Dubai 2025</li>
+                    <li class="bg-white border border-line rounded-full px-4 py-2">MSc &amp; MBA</li>
+                    <li class="bg-white border border-line rounded-full px-4 py-2">Author &amp; speaker</li>
+                </ul>
+            </div>
+            <img src="assets/img/sofia-amsterdam-portrait.jpg" alt="Sofia Kakkava working from her laptop beside an Amsterdam canal" width="550" height="640" loading="lazy" class="w-full max-w-md mx-auto rounded-[2rem] object-cover">
+        </div>
+    </section>
+
+    <!-- 5. TRUST: clients in their own words -->
+    <section class="py-20 md:py-28 px-6 bg-white">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center max-w-2xl mx-auto mb-14">
+                <p class="eyebrow mb-5">Client stories</p>
+                <h2 class="text-4xl md:text-5xl leading-tight">In their own words</h2>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-6 mb-6">
+                <div class="relative w-full aspect-video rounded-2xl overflow-hidden bg-ink">
+                    <iframe class="absolute inset-0 w-full h-full" loading="lazy"
+                        src="https://www.youtube-nocookie.com/embed/SJ-MZTPYPsY?rel=0&amp;modestbranding=1" title="Client video testimonial 1"
+                        frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                        referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                </div>
+                <div class="relative w-full aspect-video rounded-2xl overflow-hidden bg-ink">
+                    <iframe class="absolute inset-0 w-full h-full" loading="lazy"
+                        src="https://www.youtube-nocookie.com/embed/bFnT7NVyds4?rel=0&amp;modestbranding=1" title="Client video testimonial 2"
+                        frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                        referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                </div>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-6">
+                <figure class="card p-8 flex flex-col">
+                    <blockquote class="font-serif text-xl leading-snug mb-6 flex-1">&ldquo;Sofia is an expert! My change working with her is huge. I went from doubting myself to becoming a confident person who knows my value.&rdquo;</blockquote>
+                    <figcaption class="text-sm text-muted"><strong class="text-ink">Eugenia Merkou</strong> &middot; Business Coach</figcaption>
+                </figure>
+                <figure class="card p-8 flex flex-col">
+                    <blockquote class="font-serif text-xl leading-snug mb-6 flex-1">&ldquo;Sofia is a great business coach! She always encourages me to grow my business by changing my mindset to a new level!&rdquo;</blockquote>
+                    <figcaption class="text-sm text-muted"><strong class="text-ink">Maria Galani</strong> &middot; Entrepreneur</figcaption>
+                </figure>
+                <figure class="card p-8 flex flex-col">
+                    <blockquote class="font-serif text-xl leading-snug mb-6 flex-1">&ldquo;I just attended the Mastery Business Bootcamp with Sofia. It is really interactive and trustworthy. Highly recommended!&rdquo;</blockquote>
+                    <figcaption class="text-sm text-muted"><strong class="text-ink">Murielle Paternostre</strong> &middot; Bootcamp attendee</figcaption>
+                </figure>
+            </div>
+            <p class="text-center text-sm text-muted mt-10">
+                Rated 4.7/5 by clients on <a href="https://www.trustpilot.com/review/sofiakakkava.com" target="_blank" rel="noopener" class="text-link text-ink">Trustpilot</a>. Read the reviews.
+            </p>
+        </div>
+    </section>
+
+    <!-- What happens on the call (replaces the unsupported guarantee) -->
+    <section class="py-20 md:py-28 px-6 bg-sand">
+        <div class="max-w-5xl mx-auto grid md:grid-cols-[1fr_1.2fr] gap-12 items-start">
+            <div>
+                <p class="eyebrow mb-5">The next step</p>
+                <h2 class="text-4xl md:text-5xl leading-tight">What happens on the call</h2>
+            </div>
+            <div>
+                <ol class="space-y-6 mb-10">
+                    <li class="flex gap-5"><span class="font-serif text-2xl text-ink/40 w-8 shrink-0">1</span><p class="text-lg text-muted leading-relaxed"><strong class="text-ink">We look at where you are.</strong> Your offer, your numbers, and what's really holding the business back.</p></li>
+                    <li class="flex gap-5"><span class="font-serif text-2xl text-ink/40 w-8 shrink-0">2</span><p class="text-lg text-muted leading-relaxed"><strong class="text-ink">You leave with clear next steps,</strong> whether or not we work together.</p></li>
+                    <li class="flex gap-5"><span class="font-serif text-2xl text-ink/40 w-8 shrink-0">3</span><p class="text-lg text-muted leading-relaxed"><strong class="text-ink">If one of my programmes fits, I'll explain how it works.</strong> If it doesn't, I'll tell you.</p></li>
+                </ol>
+                <a href="apply.html" class="btn-primary px-12">Book your strategy call</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Objections -->
+    <section class="py-20 md:py-28 px-6 bg-white">
+        <div class="max-w-3xl mx-auto">
+            <div class="text-center mb-12">
+                <p class="eyebrow mb-5">Questions</p>
+                <h2 class="text-4xl md:text-5xl">Before you book</h2>
+            </div>
+            <div class="border-t border-line">
                 <div class="faq-item">
-                    <button class="faq-button" onclick="toggleFaq(this)">
-                        <span class="text-lg md:text-xl font-bold">Is this just another online course?</span>
-                        <svg class="w-6 h-6 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path d="M19 9l-7 7-7-7" />
-                        </svg>
-                    </button>
-                    <div class="faq-content">No. Courses just tell you "what" to do. We actually build the **systems and
-                        mindset** to make sure you do it. This changes how your whole business works.</div>
+                    <button type="button" class="faq-q" aria-expanded="false" aria-controls="faq-1">Is this another online course?
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></button>
+                    <div id="faq-1" class="faq-a" hidden>No. You implement with me and my team, live, with feedback on your real offer, content and sales conversations. A course tells you what to do. This is where it actually gets done.</div>
                 </div>
                 <div class="faq-item">
-                    <button class="faq-button" onclick="toggleFaq(this)">
-                        <span class="text-lg md:text-xl font-bold">I'm already making $10k/month. Is this for me?</span>
-                        <svg class="w-6 h-6 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path d="M19 9l-7 7-7-7" />
-                        </svg>
-                    </button>
-                    <div class="faq-content">Yes. This is perfect for you. You are successful but maybe feel stuck or
-                        tired. We focus on the plan you need to reach $50k and $100k months without working more.</div>
+                    <button type="button" class="faq-q" aria-expanded="false" aria-controls="faq-2">I already have clients. Is this for me?
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></button>
+                    <div id="faq-2" class="faq-a" hidden>Yes, if you're earning from coaching and growth has stalled, or started costing you your freedom. If you're not earning from coaching yet, start with my <a href="https://www.skool.com/sofia-kakkava-coaching" target="_blank" rel="noopener" class="text-link text-ink">free community</a>.</div>
                 </div>
                 <div class="faq-item">
-                    <button class="faq-button" onclick="toggleFaq(this)">
-                        <span class="text-lg md:text-xl font-bold">What is Business Psychology?</span>
-                        <svg class="w-6 h-6 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path d="M19 9l-7 7-7-7" />
-                        </svg>
-                    </button>
-                    <div class="faq-content">It is the science of being a leader. We fix the fears inside your head
-                        (like feeling not good enough) that stop you from growing. Marketing tricks can't fix that.
-                    </div>
+                    <button type="button" class="faq-q" aria-expanded="false" aria-controls="faq-3">What do you mean by business psychology?
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></button>
+                    <div id="faq-3" class="faq-a" hidden>It's the part most business advice skips. Pricing, selling and being visible all bring up fears: of rejection, of being &ldquo;too much&rdquo;, of not being good enough. As a coaching psychologist I work on those directly, alongside the strategy.</div>
                 </div>
                 <div class="faq-item">
-                    <button class="faq-button" onclick="toggleFaq(this)">
-                        <span class="text-lg md:text-xl font-bold">How soon will I see results?</span>
-                        <svg class="w-6 h-6 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path d="M19 9l-7 7-7-7" />
-                        </svg>
-                    </button>
-                    <div class="faq-content">Most clients find places where they are losing money within the first 14
-                        days of our Audit.</div>
+                    <button type="button" class="faq-q" aria-expanded="false" aria-controls="faq-4">What does working together look like?
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></button>
+                    <div id="faq-4" class="faq-a" hidden>Depending on where you are, it's the 12-week Business Breakthrough Circle or the 12-month GEM VIP Mastermind. On the call we work out which fits, or whether neither does.</div>
                 </div>
-            </div>
-
-            <div class="text-center animate-pulse-slow mb-6">
-                <a href="apply.html"
-                    class="inline-block bg-white text-black px-16 py-6 rounded-2xl font-bold uppercase tracking-[0.3em] glowing-cta shadow-xl">
-                    Apply for a Strategy Session
-                </a>
-            </div>
-        </div>
-
-        <div class="content-section bg-dark">
-            <div class="max-w-lg w-full text-center px-6">
-                <h2 class="text-3xl md:text-4xl mb-4 font-bold" style="font-family: 'Playfair Display', serif;">Join the
-                    Club</h2>
-                <p class="text-gray-400 mb-8 text-sm">Get special tips on how to grow your coaching business to
-                    6-figures and beyond.</p>
-
-                <form id="captureForm" class="space-y-4 mb-12">
-                    <div>
-                        <input type="text" id="nameInput" placeholder="Your Full Name" class="form-input" required>
-                    </div>
-                    <div>
-                        <input type="email" id="emailInput" placeholder="Your Best Email Address" class="form-input"
-                            required>
-                    </div>
-                    <button type="submit" id="submitBtn"
-                        class="w-full bg-white text-black py-4 rounded-xl font-bold uppercase tracking-widest hover:bg-gray-200 transition-colors">
-                        Get Access
-                    </button>
-                    <div id="formMessage" class="hidden text-sm mt-2 font-bold"></div>
-                </form>
-
-                <div
-                    class="pt-8 flex flex-col md:flex-row gap-6 items-center justify-center text-[10px] uppercase tracking-[0.2em] text-gray-500">
-                    <span>© 2026 Sofia Kakkava Consulting</span>
-                    <span class="hidden md:inline">•</span>
-                    <a href="legal.html#terms" class="hover:text-white transition-colors">Terms & Conditions</a>
-                    <span class="hidden md:inline">•</span>
-                    <a href="legal.html#privacy" class="hover:text-white transition-colors">Privacy Policy</a>
+                <div class="faq-item">
+                    <button type="button" class="faq-q" aria-expanded="false" aria-controls="faq-5">Who is this not for?
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></button>
+                    <div id="faq-5" class="faq-a" hidden>Anyone looking for a quick hack or a guaranteed income figure. This is real work on your business, and on how you show up in it.</div>
                 </div>
             </div>
         </div>
+    </section>
 
-    </div>
+    <!-- 6. ACTION -->
+    <section class="py-20 md:py-28 px-6 bg-cream border-t border-line">
+        <div class="max-w-3xl mx-auto text-center">
+            <h2 class="text-4xl md:text-6xl leading-tight mb-8">If this is the business you want to build, <em class="text-muted">let's talk.</em></h2>
+            <a href="apply.html" class="btn-primary px-14">Book your strategy call</a>
 
-    <script>
-        // UNIQUE ANIMATION: FLOATING STARDUST
-        const canvas = document.getElementById('particle-canvas');
-        const ctx = canvas.getContext('2d');
-        let particles = [];
+            <div class="mt-16 pt-12 border-t border-line">
+                <h3 class="text-2xl mb-3">Not ready for a call yet?</h3>
+                <p class="text-muted leading-relaxed max-w-xl mx-auto mb-6">Join my free community for coaches. I share what's working in sales, buyer psychology and personal branding.</p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+                    <a href="https://www.skool.com/sofia-kakkava-coaching" target="_blank" rel="noopener" class="btn-outline">Join the free community</a>
+                    <a href="https://ig.me/m/sofiakakkavacoach" target="_blank" rel="noopener" class="text-link text-sm font-semibold">or DM me &ldquo;GROW&rdquo; on Instagram</a>
+                </div>
+            </div>
+        </div>
+    </section>
 
-        function resize() {
-            canvas.width = window.innerWidth;
-            canvas.height = window.innerHeight;
-        }
+    <footer class="bg-white py-10 px-6 border-t border-line">
+        <div class="max-w-6xl mx-auto flex flex-col md:flex-row gap-4 justify-between items-center text-[11px] uppercase tracking-[0.18em] text-muted">
+            <p>&copy; 2026 Sofia Kakkava Consulting</p>
+            <nav class="flex flex-wrap justify-center gap-x-6 gap-y-2">
+                <a href="mailto:hello@sofiakakkava.com" class="hover:text-ink">Email</a>
+                <a href="https://www.instagram.com/sofiakakkavacoach/" target="_blank" rel="noopener" class="hover:text-ink">Instagram</a>
+                <a href="legal.html#terms" class="hover:text-ink">Terms</a>
+                <a href="legal.html#privacy" class="hover:text-ink">Privacy</a>
+                <a href="legal.html#disclaimer" class="hover:text-ink">Earnings disclaimer</a>
+            </nav>
+        </div>
+    </footer>
 
-        window.addEventListener('resize', resize);
-        resize();
-
-        class Particle {
-            constructor() {
-                this.reset();
-            }
-            reset() {
-                this.x = Math.random() * canvas.width;
-                this.y = Math.random() * canvas.height;
-                this.size = Math.random() * 2;
-                this.speedX = (Math.random() - 0.5) * 0.5;
-                this.speedY = (Math.random() - 0.5) * 0.5;
-                this.opacity = Math.random();
-            }
-            update() {
-                this.x += this.speedX;
-                this.y += this.speedY;
-                if (this.x > canvas.width || this.x < 0 || this.y > canvas.height || this.y < 0) this.reset();
-            }
-            draw() {
-                ctx.fillStyle = `rgba(212, 175, 55, ${this.opacity})`;
-                ctx.beginPath();
-                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
-                ctx.fill();
-            }
-        }
-
-        for (let i = 0; i < 100; i++) particles.push(new Particle());
-
-        function animateParticles() {
-            ctx.clearRect(0, 0, canvas.width, canvas.height);
-            particles.forEach(p => { p.update(); p.draw(); });
-            requestAnimationFrame(animateParticles);
-        }
-        animateParticles();
-
-        function toggleFaq(btn) {
-            btn.parentElement.classList.toggle('active');
-        }
-
-        const delay = (ms) => new Promise(res => setTimeout(res, ms));
-
-        document.getElementById('captureForm').addEventListener('submit', async function (e) {
-            e.preventDefault();
-
-            const btn = document.getElementById('submitBtn');
-            const email = document.getElementById('emailInput').value.trim().toLowerCase();
-            const name = document.getElementById('nameInput').value.trim();
-            const messageBox = document.getElementById('formMessage');
-
-            const originalText = btn.innerText;
-            btn.disabled = true;
-            btn.classList.add('opacity-80', 'cursor-not-allowed');
-
-            btn.innerText = "Checking...";
-            await delay(800);
-
-            btn.innerText = "Verifying List...";
-            await delay(800);
-
-            btn.innerText = "Almost There...";
-            await delay(800);
-
-            let database = JSON.parse(localStorage.getItem('skc_leads')) || [];
-            const exists = database.some(user => user.email === email);
-
-            if (exists) {
-                messageBox.textContent = "Error: This email is already registered.";
-                messageBox.className = "text-red-500 text-sm mt-4 font-bold tracking-wider";
-                messageBox.classList.remove('hidden');
-
-                btn.innerText = originalText;
-                btn.disabled = false;
-                btn.classList.remove('opacity-80', 'cursor-not-allowed');
-            } else {
-                database.push({ name: name, email: email, date: new Date().toISOString() });
-                localStorage.setItem('skc_leads', JSON.stringify(database));
-
-                btn.innerText = "Access Granted";
-                btn.classList.replace('bg-white', 'bg-green-500');
-                btn.classList.replace('text-black', 'text-white');
-
-                messageBox.textContent = "Success! You have joined the Club.";
-                messageBox.className = "text-green-500 text-sm mt-4 font-bold tracking-wider";
-                messageBox.classList.remove('hidden');
-
-                document.getElementById('captureForm').reset();
-
-                setTimeout(() => {
-                    btn.innerText = originalText;
-                    btn.disabled = false;
-                    btn.classList.replace('bg-green-500', 'bg-white');
-                    btn.classList.replace('text-white', 'text-black');
-                    btn.classList.remove('opacity-80', 'cursor-not-allowed');
-                    messageBox.classList.add('hidden');
-                }, 3000);
-            }
-        });
-    </script>
 </body>
 
 </html>
